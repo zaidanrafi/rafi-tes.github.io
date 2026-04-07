@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Zaidan Rafi | Zaidan Muhammad Rafi — Electrical Engineer & IoT Developer</title>
+  <meta name="description" content="Zaidan Rafi (Zaidan Muhammad Rafi) — Electrical Engineering graduate from Universitas Brawijaya. IoT systems, Wireless Power Transfer, analog circuit design, and web development."/>
+  <meta name="keywords" content="Zaidan Rafi, Zaidan Muhammad Rafi, electrical engineer, IoT developer, wireless power transfer, WPT, analog circuit, Vue.js, Universitas Brawijaya, Indonesia"/>
+  <meta name="author" content="Zaidan Muhammad Rafi"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://zaidanrafi.github.io/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Zaidan Rafi — Electrical Engineer & IoT Developer"/>
+  <meta property="og:description" content="EE graduate from Universitas Brawijaya. IoT, WPT research, analog circuits, web dev."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zaidan Muhammad Rafi","alternateName":"Zaidan Rafi","url":"https://zaidanrafi.github.io/","email":"zzaidanrafi@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Brawijaya"},"knowsAbout":["Internet of Things","Wireless Power Transfer","Analog Circuit Design","Web Development","Vue.js","Embedded Systems"],"sameAs":["https://www.linkedin.com/in/zaidanrafi","https://github.com/zaidanrafi","https://instagram.com/zaidanrafi_"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f5f3ee;--bg2:#fff;--bg3:#ede9e1;--bg4:#e6e2d8;
+      --text:#1b1a17;--muted:#6e6c66;--subtle:#a8a49c;
+      --accent:#c97d3a;--accent2:#e8a96a;
+      --accentbg:rgba(201,125,58,.09);--accentbg2:rgba(201,125,58,.16);
+      --border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.13);
+      --serif:'Playfair Display',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;
+      --radius:10px;--shadow:0 4px 24px rgba(0,0,0,.06);--shadow-lg:0 12px 40px rgba(0,0,0,.1);
+    }
+    @media(prefers-color-scheme:dark){:root{
+      --bg:#141310;--bg2:#1e1c19;--bg3:#252320;
+      --text:#f0ece4;--muted:#928e87;--subtle:#5e5b56;
+      --accent:#e8a96a;--accent2:#c97d3a;
+      --accentbg:rgba(232,169,106,.1);--accentbg2:rgba(232,169,106,.18);
+      --border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.11);
+      --shadow:0 4px 24px rgba(0,0,0,.2);--shadow-lg:0 12px 40px rgba(0,0,0,.35);
+    }}
+    html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:64px 64px}
+    .cursor{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .18s,height .18s,opacity .18s,background .18s}
+    .cursor.grow{width:26px;height:26px;opacity:.2}
+    .cursor.link-hover{width:40px;height:40px;opacity:1;background:transparent;border:1.5px solid var(--accent)}
+    @media(hover:none){.cursor{display:none}}
+    body::before{display:none}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5rem;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+    nav.scrolled{background:var(--bg);border-color:var(--border2)}
+    .nav-logo{font-family:var(--serif);font-size:1.2rem;color:var(--text);text-decoration:none}
+    .nav-logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:.75rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .25s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-links a.active{color:var(--accent)}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+    .hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border2);padding:1.5rem 2rem;z-index:299;flex-direction:column;gap:1rem}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{text-decoration:none;color:var(--muted);font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+    .mobile-menu a:hover{color:var(--accent)}
+
+    .hero{min-height:100vh;display:flex;align-items:center;padding:9rem 5rem 5rem;max-width:1160px;margin:0 auto}
+    .hero-inner{display:grid;grid-template-columns:1fr 300px;gap:5rem;align-items:center;width:100%}
+    .hero-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
+    .eyebrow-line{width:32px;height:1.5px;background:var(--accent);flex-shrink:0}
+    .eyebrow-text{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+    .hero-name{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:1;letter-spacing:-.03em;color:var(--text);margin-bottom:.3em}
+    .hero-name .last{font-style:italic;color:var(--accent)}
+    .hero-role{font-size:.92rem;font-weight:300;color:var(--muted);margin-bottom:1.5rem}
+    .hero-bio{font-size:.9rem;color:var(--muted);max-width:500px;line-height:1.85;margin-bottom:2.5rem;font-weight:300}
+    .hero-bio strong{color:var(--text);font-weight:500}
+    .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.6rem;border-radius:4px;font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:all .22s}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,125,58,.35)}
+    .btn-ghost{background:transparent;border-color:var(--border2);color:var(--text)}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .stats-row{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+    .stat{display:flex;flex-direction:column}
+    .stat-num{font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--text)}
+    .stat-label{font-size:.65rem;color:var(--subtle);letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem}
+    .photo-wrap{position:relative}
+    .photo-frame{width:100%;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border2)}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+    .photo-deco{position:absolute;bottom:-12px;right:-12px;width:100%;height:100%;border:1.5px solid var(--accent);border-radius:var(--radius);opacity:.22;z-index:-1}
+    .hero-mobile{display:none}
+    @media(max-width:900px){
+      .hero-inner{display:none!important}
+      .hero-mobile{display:block}
+      .hero{min-height:unset;padding:5.5rem 1.5rem 2.5rem;align-items:flex-start}
+      .hm-top{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem}
+      .hm-photo{flex-shrink:0;width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accentbg)}
+      .hm-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+      .hm-eyebrow{font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;display:flex;align-items:center;gap:.4rem}
+      .hm-eyebrow::before{content:'';display:inline-block;width:14px;height:1px;background:var(--accent)}
+      .hm-name{font-family:var(--serif);font-size:1.85rem;line-height:1.05;letter-spacing:-.03em;color:var(--text)}
+      .hm-name .last{font-style:italic;color:var(--accent)}
+      .hm-role{font-size:.76rem;font-weight:300;color:var(--muted);margin-top:.25rem}
+      .hm-bio{font-size:.84rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:1.5rem}
+      .hm-bio strong{color:var(--text);font-weight:500}
+      .hm-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.75rem}
+      .hm-stats{display:flex;gap:1.75rem;flex-wrap:wrap}
+      .hm-stat{display:flex;flex-direction:column}
+      .hm-stat-num{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--text)}
+      .hm-stat-label{font-size:.62rem;color:var(--subtle);letter-spacing:.08em;text-transform:uppercase;margin-top:.15rem}
+    }
+
+    .sw{max-width:1160px;margin:0 auto;padding:6rem 5rem}
+    hr.div{border:none;border-top:1px solid var(--border);max-width:1160px;margin:0 5rem}
+    .s-label{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+    .s-label-line{width:22px;height:1px;background:var(--accent);flex-shrink:0}
+    .s-label span{font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    .s-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;color:var(--text);margin-bottom:3rem}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden}
+    .skill-card{background:var(--bg2);padding:1.5rem;transition:background .2s}
+    .skill-card:hover{background:var(--bg3)}
+    .skill-card-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+    .skill-icon{width:28px;height:28px;border-radius:7px;flex-shrink:0;background:var(--accentbg);display:flex;align-items:center;justify-content:center}
+    .skill-icon svg{stroke:var(--accent)}
+    .skill-card-title{font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tag{display:inline-block;font-size:.76rem;padding:.2rem .6rem;border-radius:3px;background:var(--bg);border:1px solid var(--border2);color:var(--muted)}
+    .tag-accent{background:var(--accentbg);border-color:rgba(201,125,58,.25);color:var(--accent);font-weight:500}
+
+    /* TIMELINE */
+    .tl-outer{max-width:1160px;margin:0 auto;padding:6rem 5rem}
+    .tl-hint{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--subtle);margin-bottom:1.5rem;letter-spacing:.04em}
+    .tl-hint-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+    .tl-strip{position:relative;padding:1.5rem 0 2rem;overflow:hidden}
+    .tl-strip::before{content:'';position:absolute;top:2.05rem;left:0;right:0;height:1px;background:var(--border2)}
+    .tl-progress-bar{position:absolute;top:2.05rem;left:0;height:1px;background:var(--accent);transition:width .7s cubic-bezier(.22,1,.36,1);opacity:.7}
+    .tl-nodes{display:flex;justify-content:space-between;position:relative}
+    .tl-node{display:flex;flex-direction:column;align-items:center;cursor:pointer;gap:.65rem;flex:1;transition:opacity .2s;-webkit-user-select:none;user-select:none}
+    .tl-node:hover .tl-node-dot{border-color:var(--accent)}
+    .tl-node.active .tl-node-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accentbg)}
+    .tl-node-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--border2);background:var(--bg);transition:all .3s;position:relative;z-index:2;flex-shrink:0}
+    .tl-node-year{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--subtle);transition:color .25s;letter-spacing:-.02em}
+    .tl-node.active .tl-node-year{color:var(--accent);font-weight:600}
+    .tl-node:hover .tl-node-year{color:var(--accent)}
+    .tl-node-tag{font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);text-align:center;max-width:80px;line-height:1.3;transition:color .25s}
+    .tl-node.active .tl-node-tag{color:var(--text)}
+    .tl-display{margin-top:1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;box-shadow:var(--shadow);transition:box-shadow .3s}
+    .tl-display:hover{box-shadow:var(--shadow-lg)}
+    .tl-display-year{font-family:var(--serif);font-size:3.2rem;font-style:italic;color:var(--accent);line-height:1;letter-spacing:-.04em;margin-bottom:.2rem}
+    .tl-display-focus{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+    .tl-display-focus::before{content:'';width:18px;height:1px;background:var(--accent)}
+    .tl-display-tagline{font-family:var(--serif);font-size:1.05rem;color:var(--text);line-height:1.4;margin-bottom:.8rem;letter-spacing:-.01em}
+    .tl-display-summary{font-size:.84rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:1rem}
+    .tl-display-summary strong{color:var(--text);font-weight:500}
+    .tl-display-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+    .tl-badge-sm{font-size:.7rem;padding:.2rem .6rem;border-radius:3px;border:1px solid var(--border2);color:var(--muted);background:var(--bg)}
+    .tl-badge-sm.win{border-color:rgba(201,125,58,.3);color:var(--accent);background:var(--accentbg);font-weight:500}
+    .tl-open-btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);cursor:pointer;background:none;border:1px solid rgba(201,125,58,.3);font-family:var(--sans);padding:.5rem 1rem;border-radius:4px;transition:all .2s}
+    .tl-open-btn:hover{background:var(--accentbg);gap:.75rem}
+    .tl-open-btn svg{transition:transform .2s}
+    .tl-open-btn:hover svg{transform:translateX(3px)}
+    .tl-autoplay-track{height:2px;background:var(--border2);border-radius:2px;overflow:hidden;margin-top:1.1rem}
+    .tl-autoplay-fill{height:100%;background:var(--accent);border-radius:2px;width:0;transition:width linear}
+    .tl-nav-col{display:flex;flex-direction:column;align-items:flex-end;gap:.65rem;flex-shrink:0}
+    .tl-arrows{display:flex;gap:.4rem}
+    .tl-arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .tl-arrow:hover{border-color:var(--accent);color:var(--accent)}
+    .tl-arrow:disabled{opacity:.3;cursor:not-allowed}
+    .tl-counter{font-size:.7rem;color:var(--subtle);letter-spacing:.06em}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal-box{background:var(--bg2);border-radius:16px;contain:paint;width:100%;max-width:740px;max-height:88vh;overflow-y:auto;position:relative;transform:translateY(20px) scale(.98);transition:transform .35s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+    .modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+    .mclose{position:sticky;top:1rem;float:right;margin:1rem 1rem 0 0;width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;z-index:5;flex-shrink:0}
+    .mclose:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* TL modal */
+    .tl-mhdr{padding:2rem 2rem 0;clear:both}
+    .tl-mhdr-top{display:flex;align-items:baseline;gap:1rem;margin-bottom:.5rem}
+    .tl-m-year{font-family:var(--serif);font-size:2.8rem;font-style:italic;color:var(--accent);line-height:1}
+    .tl-m-focus{font-size:.63rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding:.2rem .6rem;border-radius:3px;background:var(--accentbg);border:1px solid rgba(201,125,58,.25)}
+    .tl-m-title{font-family:var(--serif);font-size:1.2rem;color:var(--text);margin-bottom:.6rem;line-height:1.3}
+    .tl-m-summary{font-size:.875rem;color:var(--muted);line-height:1.85;font-weight:300;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+    .tl-m-summary strong{color:var(--text);font-weight:500}
+    .tl-m-summary mark{background:var(--accentbg2);color:var(--accent);padding:.05rem .3rem;border-radius:2px;font-weight:500}
+    .tl-mbody{padding:1.5rem 2rem 2rem;display:flex;flex-direction:column;gap:1.4rem}
+    .tl-mcat-label{font-size:.61rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;display:flex;align-items:center;gap:.6rem}
+    .tl-mcat-label::after{content:'';flex:1;height:1px;background:var(--accentbg2)}
+    .tl-mitems{display:flex;flex-direction:column;gap:.55rem}
+    .tl-mitem{display:flex;gap:.75rem;align-items:flex-start}
+    .tl-mitem-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:.58rem}
+    .tl-mitem-text{font-size:.86rem;color:var(--text);line-height:1.55}
+    .tl-mitem-text small{display:block;font-size:.77rem;color:var(--muted);margin-top:.12rem;font-weight:300;line-height:1.6}
+    .tl-mitem-text .hl{color:var(--accent);font-weight:500}
+    .tl-mbadges{display:flex;flex-wrap:wrap;gap:.4rem}
+
+    /* PROJECT MODAL (pm) */
+    .pm-box{background:var(--bg2);border-radius:16px;width:100%;max-width:800px;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(20px) scale(.98);transition:transform .35s cubic-bezier(.22,1,.36,1);scrollbar-width:thin}
+    .modal-overlay.open .pm-box{transform:translateY(0) scale(1)}
+    .pm-gallery{position:relative;background:var(--bg3)}
+    .pm-main-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px 16px 0 0;transition:opacity .25s}
+    .pm-thumbs{display:flex;gap:6px;padding:.75rem 1rem;background:var(--bg3);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+    .pm-thumbs::-webkit-scrollbar{display:none}
+    .pm-thumbs.hide{display:none}
+    .pm-thumb{flex:0 0 72px;height:52px;border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+    .pm-thumb:hover{transform:scale(1.05)}
+    .pm-thumb.active{border-color:var(--accent)}
+    .pm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .pm-nav{position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;width:100%;padding:0 .75rem;pointer-events:none;z-index:3}
+    .pm-nav-btn{pointer-events:all;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+    .pm-nav-btn:hover{background:rgba(0,0,0,.7)}
+    .pm-nav-btn:disabled{opacity:.25;cursor:not-allowed}
+    .pm-counter{position:absolute;bottom:.75rem;right:.85rem;font-size:.7rem;color:#fff;background:rgba(0,0,0,.45);padding:.2rem .6rem;border-radius:2rem;z-index:3}
+    .pm-expand-btn{position:absolute;top:.75rem;right:.75rem;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:3}
+    .pm-expand-btn:hover{background:rgba(0,0,0,.7)}
+    .pm-body{padding:1.75rem 2rem 2rem}
+    .pm-title{font-family:var(--serif);font-size:1.55rem;letter-spacing:-.02em;color:var(--text);margin-bottom:.25rem}
+    .pm-sub{font-size:.75rem;color:var(--accent);letter-spacing:.04em;margin-bottom:1.1rem;font-weight:500}
+    .pm-desc{font-size:.88rem;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:1.25rem}
+    .pm-desc strong{color:var(--text);font-weight:500}
+    .pm-desc mark{background:var(--accentbg2);color:var(--accent);padding:.05rem .3rem;border-radius:2px;font-weight:500}
+    .pm-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+    .pm-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;letter-spacing:.04em;border:1px solid rgba(201,125,58,.3);padding:.5rem 1.1rem;border-radius:4px;transition:all .2s}
+    .pm-link:hover{background:var(--accentbg);transform:translateY(-1px)}
+
+    /* PROJECTS */
+    .projects-tabs{display:flex;gap:0;border-bottom:1px solid var(--border2);margin-bottom:2.5rem;overflow-x:auto;scrollbar-width:none}
+    .projects-tabs::-webkit-scrollbar{display:none}
+    .proj-tab{padding:.65rem 1.5rem;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--sans);white-space:nowrap}
+    .proj-tab:hover{color:var(--text)}
+    .proj-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .proj-panel{display:none}
+    .proj-panel.active{display:flex;flex-direction:column;gap:1.25rem}
+    .pcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s;display:grid;grid-template-columns:300px 1fr;height:220px;position:relative}
+    .pcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .pcard-expand{position:absolute;bottom:1rem;right:1.25rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:.3rem;font-weight:500}
+    .pcard:hover .pcard-expand{opacity:1}
+    .pcard-imgs{overflow:hidden;background:var(--bg3);height:100%;position:relative}
+    .pcard-imgs .si{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .4s}
+    .pcard:hover .si{transform:scale(1.05)}
+    .pcard-imgs .duo{display:grid;grid-template-columns:1fr 1fr;height:100%}
+    .pcard-imgs .duo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .pcard-imgs .duo img:first-child{border-right:1px solid var(--border)}
+    .pcard:hover .duo img{transform:scale(1.05)}
+    .pcard-imgs .quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100%;gap:1px;background:var(--border)}
+    .pcard-imgs .quad img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;background:var(--bg3);will-change:auto}
+    .pcard:hover .quad img{transform:scale(1.04)}
+    .pcard-num{position:absolute;top:.6rem;left:.75rem;font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--accent);opacity:.18;line-height:1;user-select:none;z-index:2;pointer-events:none}
+    .pcard-body{padding:1.5rem 1.75rem;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+    .pcard-name{font-family:var(--serif);font-size:1.2rem;letter-spacing:-.015em;color:var(--text);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pcard-sub{font-size:.7rem;color:var(--subtle);margin-bottom:.65rem}
+    .pcard-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:.85rem;font-weight:300;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .pcard-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:600;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+    .lightbox.open{opacity:1;pointer-events:all}
+    .lightbox img{max-width:92vw;max-height:90vh;object-fit:contain;border-radius:6px;user-select:none}
+    .lb-close{position:fixed;top:1.5rem;right:1.5rem;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .lb-close:hover{background:rgba(255,255,255,.3)}
+    .lb-nav{position:fixed;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;width:100%;padding:0 1rem;pointer-events:none}
+    .lb-btn{pointer-events:all;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .lb-btn:hover{background:rgba(255,255,255,.3)}
+    .lb-btn:disabled{opacity:.2;cursor:not-allowed}
+    .lb-counter{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:.78rem;color:rgba(255,255,255,.7);letter-spacing:.08em}
+
+    /* CONTACT */
+    .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+    .contact-copy h2{font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.1;letter-spacing:-.025em;color:var(--text);margin-bottom:1rem}
+    .contact-copy p{font-size:.88rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:2rem}
+    .social-links{display:flex;flex-direction:column}
+    .social-link{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--muted);font-size:.86rem;transition:color .2s;padding:.85rem 0;border-bottom:1px solid var(--border)}
+    .social-link:hover{color:var(--accent)}
+    .social-icon{width:30px;height:30px;background:var(--bg3);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+    .social-link:hover .social-icon{background:var(--accentbg)}
+    .social-link .handle{margin-left:auto;font-size:.76rem;color:var(--subtle)}
+    .contact-form{display:flex;flex-direction:column;gap:1rem}
+    .form-row{display:flex;gap:1rem}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;flex:1}
+    .form-group label{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .form-group input,.form-group textarea{background:var(--bg2);border:1px solid var(--border2);border-radius:4px;padding:.75rem 1rem;font-family:var(--sans);font-size:.875rem;color:var(--text);outline:none;transition:border-color .2s;resize:vertical}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+    .form-group textarea{min-height:130px}
+    .footer{max-width:1160px;margin:0 auto;padding:2rem 5rem;display:flex;align-items:center;justify-content:center;font-size:.76rem;color:var(--subtle)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    [data-anim]{opacity:0}
+    [data-anim].vis{animation:fadeUp .75s cubic-bezier(.22,1,.36,1) both}
+
+    @media(max-width:1024px){.pcard{grid-template-columns:240px 1fr;height:200px}}
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .sw{padding:3.5rem 1.5rem}
+      hr.div{margin:0 1.5rem}
+      .tl-outer{padding:3.5rem 1.5rem}
+      .skills-grid{grid-template-columns:1fr}
+      .skill-card{padding:1rem 1.25rem}
+      .pcard{grid-template-columns:1fr;grid-template-rows:170px 1fr;height:auto}
+      .pcard-expand{display:none}
+      .pcard-imgs{height:170px}
+      .pcard-body{padding:1rem 1.25rem 1.25rem}
+      .pcard-name{font-size:1.05rem}
+      .contact-inner{grid-template-columns:1fr;gap:2.5rem}
+      .form-row{flex-direction:column}
+      .footer{padding:1.5rem}
+      .tl-display{grid-template-columns:1fr;gap:1rem;padding:1.5rem}
+      .tl-display-year{font-size:2.5rem}
+      .tl-nav-col{flex-direction:row;align-items:center;justify-content:space-between}
+      .tl-node-year{font-size:1rem}
+      .tl-node-tag{font-size:.56rem;max-width:68px}
+      .tl-mhdr{padding:1.5rem 1.5rem 0}
+      .tl-mbody{padding:1.25rem 1.5rem 1.75rem}
+      .pm-body{padding:1.25rem 1.5rem 1.75rem}
+    }
+    @media(max-width:480px){
+      .hm-name{font-size:1.65rem}
+      .hm-photo{width:76px;height:76px}
+      .tl-node-tag{display:none}
+      .tl-node-year{font-size:.95rem}
+    }
+  @media(prefers-color-scheme:dark){body{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}}
+  @media(pointer:coarse){.cursor{display:none!important}}
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <img id="lbImg" src="" alt=""/>
+  <div class="lb-nav">
+    <button class="lb-btn" id="lbPrev" onclick="lbNav(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="lb-btn" id="lbNext" onclick="lbNav(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Zaidan<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#skills" onclick="closeMobile()">Stack</a>
+  <a href="#journey" onclick="closeMobile()">Journey</a>
+  <a href="#projects" onclick="closeMobile()">Work</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div style="max-width:1160px;margin:0 auto">
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-anim><div class="eyebrow-line"></div><span class="eyebrow-text">Electrical Engineer · IoT · WPT Research</span></div>
+      <h1 class="hero-name" data-anim>Zaidan <span class="last">Rafi</span></h1>
+      <p class="hero-role" data-anim>B.Eng Electrical Engineering &nbsp;·&nbsp; Universitas Brawijaya</p>
+      <p class="hero-bio" data-anim>I started as an <strong>IoT enthusiast</strong> building connected systems and web interfaces — then pivoted to deep-dive into <strong>analog circuits, electromagnetics, and Wireless Power Transfer</strong>. From embedded hardware to web dashboards, I build end-to-end and never stop learning.</p>
+      <div class="hero-cta" data-anim>
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="stats-row" data-anim>
+        <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Projects</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Years exp.</span></div>
+        <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Awards</span></div>
+      </div>
+    </div>
+    <div class="photo-wrap" data-anim>
+      <div class="photo-frame"><img src="img/p01.jpg" alt="Zaidan Muhammad Rafi"/></div>
+      <div class="photo-deco"></div>
+    </div>
+  </div>
+  <div class="hero-mobile" data-anim>
+    <div class="hm-top">
+      <div class="hm-photo"><img src="img/p01.jpg"  alt="Zaidan Rafi"/></div>
+      <div>
+        <div class="hm-eyebrow">EE · IoT · WPT</div>
+        <h1 class="hm-name">Zaidan <span class="last">Rafi</span></h1>
+        <p class="hm-role">B.Eng · Universitas Brawijaya</p>
+      </div>
+    </div>
+    <p class="hm-bio">IoT builder turned <strong>WPT researcher</strong> — from embedded hardware to web dashboards, building end-to-end and never stopping.</p>
+    <div class="hm-cta"><a href="#projects" class="btn btn-primary">See my work</a><a href="#contact" class="btn btn-ghost">Contact</a></div>
+    <div class="hm-stats">
+      <div class="hm-stat"><span class="hm-stat-num">6+</span><span class="hm-stat-label">Projects</span></div>
+      <div class="hm-stat"><span class="hm-stat-num">5</span><span class="hm-stat-label">Years</span></div>
+      <div class="hm-stat"><span class="hm-stat-num">4+</span><span class="hm-stat-label">Awards</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="div"/>
+
+<!-- SKILLS -->
+<div class="sw" id="skills">
+  <div class="s-label" data-anim><div class="s-label-line"></div><span>What I work with</span></div>
+  <h2 class="s-title" data-anim>Skills & Tech Stack</h2>
+  <div class="skills-grid" data-anim>
+    <div class="skill-card"><div class="skill-card-header"><div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><span class="skill-card-title">Web & Frontend</span></div><div class="skill-tags"><span class="tag tag-accent">Vue.js 3</span><span class="tag tag-accent">Tailwind CSS</span><span class="tag">Nuxt.js</span><span class="tag">Vite</span><span class="tag">HTML5</span><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">Supabase</span></div></div>
+    <div class="skill-card"><div class="skill-card-header"><div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="16 2 12 7 8 2"/></svg></div><span class="skill-card-title">Embedded & IoT</span></div><div class="skill-tags"><span class="tag tag-accent">Arduino</span><span class="tag tag-accent">MQTT</span><span class="tag">ESP32</span><span class="tag">Modbus TCP/IP</span><span class="tag">WebSocket</span><span class="tag">LoRa</span></div></div>
+    <div class="skill-card"><div class="skill-card-header"><div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="skill-card-title">Electronics & WPT</span></div><div class="skill-tags"><span class="tag tag-accent">Analog Circuit Design</span><span class="tag tag-accent">WPT / Inductive Charging</span><span class="tag">PCB Design</span><span class="tag">Coil Design</span><span class="tag">Resonance Tuning</span><span class="tag">Oscilloscope</span></div></div>
+    <div class="skill-card"><div class="skill-card-header"><div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><span class="skill-card-title">Soft & Other Skills</span></div><div class="skill-tags"><span class="tag tag-accent">Project Management</span><span class="tag tag-accent">Team Leadership</span><span class="tag">UI/UX Design</span><span class="tag">Digital Marketing</span><span class="tag">TOEFL 570</span><span class="tag">IELTS 6.5</span></div></div>
+  </div>
+</div>
+
+<hr class="div"/>
+
+<!-- TIMELINE -->
+<div class="tl-outer" id="journey">
+  <div class="s-label" data-anim><div class="s-label-line"></div><span>My journey</span></div>
+  <h2 class="s-title" data-anim>Year by Year</h2>
+  <div data-anim>
+    <div class="tl-hint"><div class="tl-hint-dot"></div>Click any year to explore — or watch it unfold automatically</div>
+    <div class="tl-strip">
+      <div class="tl-progress-bar" id="tlProgressBar"></div>
+      <div class="tl-nodes" id="tlNodes">
+        <div class="tl-node active" onclick="tlUserSelect(0)"><div class="tl-node-dot"></div><div class="tl-node-year">2021</div><div class="tl-node-tag">Foundations</div></div>
+        <div class="tl-node" onclick="tlUserSelect(1)"><div class="tl-node-dot"></div><div class="tl-node-year">2022</div><div class="tl-node-tag">IoT Dive</div></div>
+        <div class="tl-node" onclick="tlUserSelect(2)"><div class="tl-node-dot"></div><div class="tl-node-year">2023</div><div class="tl-node-tag">Impact</div></div>
+        <div class="tl-node" onclick="tlUserSelect(3)"><div class="tl-node-dot"></div><div class="tl-node-year">2024</div><div class="tl-node-tag">Leadership</div></div>
+        <div class="tl-node" onclick="tlUserSelect(4)"><div class="tl-node-dot"></div><div class="tl-node-year">2025</div><div class="tl-node-tag">WPT & Grad</div></div>
+        <div class="tl-node" onclick="tlUserSelect(5)"><div class="tl-node-dot"></div><div class="tl-node-year">2026</div><div class="tl-node-tag">What's Next</div></div>
+      </div>
+    </div>
+    <div class="tl-display" id="tlDisplay">
+      <div>
+        <div class="tl-display-year" id="tlYear">2021</div>
+        <div class="tl-display-focus" id="tlFocus">Foundations</div>
+        <div class="tl-display-tagline" id="tlTagline">Starting strong — EE fundamentals, web beginnings, and two student organisations.</div>
+        <div class="tl-display-summary" id="tlSummary">First year at UB's Electrical Engineering program. Built a strong foundation in <strong>calculus and electrical fundamentals</strong> while independently self-teaching <strong>Vue.js</strong>. Joined two student organisations to grow fast from day one.</div>
+        <div class="tl-display-badges" id="tlBadges"></div>
+        <button class="tl-open-btn" onclick="tlOpenModal()">Full story <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <div class="tl-autoplay-track"><div class="tl-autoplay-fill" id="tlFill"></div></div>
+      </div>
+      <div class="tl-nav-col">
+        <div class="tl-arrows">
+          <button class="tl-arrow" id="tlPrev" onclick="tlUserSelect(tlCurrent-1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="tl-arrow" id="tlNext" onclick="tlUserSelect(tlCurrent+1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <div class="tl-counter" id="tlCounter">01 / 06</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="div"/>
+
+<!-- PROJECTS -->
+<div class="sw" id="projects">
+  <div class="s-label" data-anim><div class="s-label-line"></div><span>Selected work</span></div>
+  <h2 class="s-title" data-anim>Projects</h2>
+  <div class="projects-tabs" data-anim>
+    <button class="proj-tab active" onclick="switchTab('web',this)">Web & Software</button>
+    <button class="proj-tab" onclick="switchTab('elec',this)">Electronics & IoT Hardware</button>
+  </div>
+  <div class="proj-panel active" id="panel-web">
+    <div class="pcard" onclick="openProjModal('rafinance')" data-anim>
+      <div class="pcard-imgs"><div class="duo"><img src="img/p02.jpg" alt="Rafinance dashboard" loading="lazy"/><img src="img/p03.jpg" alt="Rafinance cash flow"/></div><div class="pcard-num">01</div></div>
+      <div class="pcard-body"><div class="pcard-name">Rafinance</div><div class="pcard-sub">rafinance-peach.vercel.app</div><div class="pcard-desc">Personal finance web app tracking income, expenses, and financial goals with real-time Firebase backend.</div><div class="pcard-tags"><span class="tag tag-accent">Vue.js 3</span><span class="tag tag-accent">Tailwind CSS</span><span class="tag">Firebase</span><span class="tag">Vercel</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+    <div class="pcard" onclick="openProjModal('iotlab')" data-anim>
+      <div class="pcard-imgs"><div class="duo"><img src="img/p04.jpg" alt="IoT Lab"/><img src="img/p05.jpg" alt="IoT Lab 2"/></div><div class="pcard-num">02</div></div>
+      <div class="pcard-body"><div class="pcard-name">IoT Lab Website</div><div class="pcard-sub">iot.ub.ac.id/#/laboratory</div><div class="pcard-desc">Laboratory profile website for IoT & Smart Computing Lab UB — profile, research, structure, and practicum resources.</div><div class="pcard-tags"><span class="tag tag-accent">Vue.js 3</span><span class="tag tag-accent">Tailwind CSS</span><span class="tag">Firebase</span><span class="tag">UB Internal</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+    <div class="pcard" onclick="openProjModal('icgc')" data-anim>
+      <div class="pcard-imgs"><img class="si" src="img/p06.jpg" alt="ICGC" style="object-position:center 15%"/><div class="pcard-num">03</div></div>
+      <div class="pcard-body"><div class="pcard-name">ICGC Registration</div><div class="pcard-sub">icgc-registration.web.app</div><div class="pcard-desc">Registration platform for the Indonesian Collegiate Golf Competition — multi-step registration, identity management, dark-gold UI.</div><div class="pcard-tags"><span class="tag tag-accent">Vue.js 3</span><span class="tag tag-accent">Tailwind CSS</span><span class="tag">Supabase</span><span class="tag">Firebase</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+  </div>
+  <div class="proj-panel" id="panel-elec">
+    <div class="pcard" onclick="openProjModal('waterguard')" data-anim>
+      <div class="pcard-imgs"><div class="quad"><img src="img/p07.jpg" alt="WG app"/><img src="img/p08.jpg" alt="WG pond"/><img src="img/p09.jpg" alt="WG device"/><img src="img/p10.jpg" alt="WG pres"/></div><div class="pcard-num">01</div></div>
+      <div class="pcard-body"><div class="pcard-name">WaterGuard</div><div class="pcard-sub">IoT · Fish Pond Monitoring · Jember</div><div class="pcard-desc">Solar-powered floating IoT buoy monitoring turbidity, temperature, and TDS. Led 6-person team across hardware, software, and mechanics.</div><div class="pcard-tags"><span class="tag tag-accent">Arduino</span><span class="tag tag-accent">MQTT</span><span class="tag">Solar</span><span class="tag">Multi-sensor</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+    <div class="pcard" onclick="openProjModal('inka')" data-anim>
+      <div class="pcard-imgs"><div class="quad"><img src="img/p11.jpg" alt="INKA LED"/><img src="img/p12.jpg" alt="INKA PCB"/><img src="img/p13.jpg" alt="INKA SW"/><img src="img/p14.jpg" alt="INKA lab"/></div><div class="pcard-num">02</div></div>
+      <div class="pcard-body"><div class="pcard-name">PT INKA — Ethernet Modbus Module</div><div class="pcard-sub">Industrial IoT · Commissioned · 2024</div><div class="pcard-desc">Commissioned Modbus TCP/IP module reading PLC data and displaying it on LED matrix inside train compartments.</div><div class="pcard-tags"><span class="tag tag-accent">Modbus TCP/IP</span><span class="tag tag-accent">Arduino Nano Every</span><span class="tag">LED Matrix</span><span class="tag">PLC</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+    <div class="pcard" onclick="openProjModal('wpt')" data-anim>
+      <div class="pcard-imgs"><div class="quad"><img src="img/p15.jpg" alt="WPT test"/><img src="img/p16.jpg" alt="WPT osc"/><img src="img/p17.jpg" alt="WPT PCB"/><img src="img/p18.jpg" alt="WPT therm"/></div><div class="pcard-num">03</div></div>
+      <div class="pcard-body"><div class="pcard-name">WPT System for IoT Devices</div><div class="pcard-sub">Thesis · Published · TEUB Journal 2025</div><div class="pcard-desc">140 kHz magnetic resonant WPT for IoT built from scratch — custom analog circuits, hand-wound coils, PCB, resonance tuning. Published.</div><div class="pcard-tags"><span class="tag tag-accent">WPT</span><span class="tag tag-accent">Analog Circuit</span><span class="tag">Custom PCB</span><span class="tag">Published</span></div></div>
+      <div class="pcard-expand"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Details</div>
+    </div>
+  </div>
+</div>
+
+<hr class="div"/>
+
+<!-- CONTACT -->
+<div class="sw" id="contact">
+  <div class="contact-inner">
+    <div class="contact-copy">
+      <div class="s-label" data-anim><div class="s-label-line"></div><span>Let's connect</span></div>
+      <h2 data-anim>Got a project<br/><em style="color:var(--accent)">in mind?</em></h2>
+      <p data-anim>Open to collaboration, freelance projects, research discussions, or a good conversation about IoT, WPT, or electronics.</p>
+      <div class="social-links" data-anim>
+        <a href="/cdn-cgi/l/email-protection#bec4c4dfd7dadfd0ccdfd8d7fed9d3dfd7d290ddd1d3" class="social-link"><div class="social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>Email<span class="handle"><span class="__cf_email__" data-cfemail="4a30302b232e2b24382b2c230a2d272b232664292527">[email&#160;protected]</span></span></a>
+        <a href="https://www.linkedin.com/in/zaidanrafi" target="_blank" class="social-link"><div class="social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></div>LinkedIn<span class="handle">Zaidan Rafi</span></a>
+        <a href="https://github.com/zaidanrafi" target="_blank" class="social-link"><div class="social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>GitHub<span class="handle">@zaidanrafi</span></a>
+        <a href="https://instagram.com/zaidanrafi_" target="_blank" class="social-link"><div class="social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></div>Instagram<span class="handle">@zaidanrafi_</span></a>
+      </div>
+    </div>
+    <form class="contact-form" id="contact-form" data-anim>
+      <div class="form-row"><div class="form-group"><label for="cname">Name</label><input type="text" id="cname" placeholder="Your name" required/></div><div class="form-group"><label for="cemail">Email</label><input type="email" id="cemail" placeholder="your@email.com" required/></div></div>
+      <div class="form-group"><label for="csubject">Subject</label><input type="text" id="csubject" placeholder="What's it about?"/></div>
+      <div class="form-group"><label for="cmessage">Message</label><textarea id="cmessage" placeholder="Tell me about your project or idea…" required></textarea></div>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <button type="submit" class="btn btn-primary" id="submit-btn" style="border:none;cursor:pointer">Send message</button>
+        <span id="form-fb" style="font-size:.82rem;display:none"></span>
+      </div>
+      <p style="font-size:.7rem;color:var(--subtle);margin-top:.4rem">Prefer LinkedIn? <a href="https://www.linkedin.com/in/zaidanrafi" target="_blank" style="color:var(--accent);text-decoration:none">Reach me there</a> — I respond faster.</p>
+    </form>
+  </div>
+</div>
+<hr class="div"/>
+<div class="footer"><span>© 2025 Zaidan Muhammad Rafi</span></div>
+
+<!-- TL MODAL -->
+<div class="modal-overlay" id="tlModal" onclick="if(event.target===this)closeTlModal()">
+  <div class="modal-box"><button class="mclose" onclick="closeTlModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div id="tlModalContent"></div></div>
+</div>
+
+<!-- PROJ MODAL -->
+<div class="modal-overlay" id="projModal" onclick="if(event.target===this)closeProjModal()">
+  <div class="pm-box" id="pmBox"></div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+emailjs.init({publicKey:'q3x_GEtpFJLWd_n0T'});
+document.getElementById('contact-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn'),fb=document.getElementById('form-fb');
+  btn.textContent='Sending\u2026';btn.disabled=true;fb.style.display='none';
+  try{
+    await emailjs.send('service_nscfnyq','template_a1rxujr',{
+      from_name:document.getElementById('cname').value,
+      reply_to:document.getElementById('cemail').value,
+      subject:document.getElementById('csubject').value||'(no subject)',
+      message:document.getElementById('cmessage').value,
+    });
+    fb.textContent="Message sent! I'll get back to you soon.";fb.style.color='var(--accent)';this.reset();
+  }catch(err){fb.textContent='Something went wrong. Email me at zzaidanrafi@gmail.com';fb.style.color='#c0392b';}
+  fb.style.display='inline';btn.textContent='Send message';btn.disabled=false;
+});
+
+const cur=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cur.className='cursor';});
+window.addEventListener('focus',()=>{cur.className='cursor';});
+function addCH(sel,cls){document.querySelectorAll(sel).forEach(el=>{el.addEventListener('mouseenter',()=>{cur.className='cursor '+cls;});el.addEventListener('mouseleave',()=>{cur.className='cursor';});});}
+addCH('.pcard,.tl-node,.pm-thumb','link-hover');
+addCH('a:not(.pcard),button,.skill-card','grow');
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const secs=document.querySelectorAll('div[id]'),navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let a='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)a=s.id;});navAs.forEach(x=>x.classList.toggle('active',x.getAttribute('href')==='#'+a));},{passive:true});
+const hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+hbg.addEventListener('click',()=>{hbg.classList.toggle('open');mob.classList.toggle('open');});
+function closeMobile(){hbg.classList.remove('open');mob.classList.remove('open');}
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('[data-anim]').forEach(el=>obs.observe(el));
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.proj-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.proj-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+// TIMELINE DATA
+const tlData=[
+  {year:'2021',focus:'Foundations',tagline:'Starting strong \u2014 EE fundamentals, web beginnings, and two student organisations.',
+   summary:'First year at Universitas Brawijaya\'s Electrical Engineering program. Spent the year building a strong foundation in <strong>calculus and electrical basics</strong> while independently self-teaching <strong>HTML, CSS, JavaScript, and Vue.js</strong>. Got involved immediately in two student organisations.',
+   categories:[
+    {label:'Education',items:[{text:'Universitas Brawijaya \u2014 S1 Electrical Engineering (Electronics)',sub:'Calculus, Physics, Fundamental Electrical Engineering'}]},
+    {label:'Skills Developed',items:[{text:'Web Development self-study: HTML, CSS, JavaScript, <span class="hl">Vue.js</span>',sub:'Front-End Web Dev \u2014 Sololearn Certification completed'}]},
+    {label:'Organisations',items:[{text:'<span class="hl">Society of Renewable Energy UB (SRE UB)</span>',sub:'PIC of SRE UB \xd7 UNDP ACCESS Talkshow Day 1. Active member.'},{text:'<span class="hl">Google Developer Student Club UB (GDSC UB)</span>',sub:'Expanded tech network, collaborative project exposure.'}]},
+    {label:'Competitions',items:[{text:'Finalist \u2014 Scientific Proposal Competition LP2PKM, Universitas Brawijaya',sub:'February 2022'}]},
+   ],badges:['SRE UB','GDSC UB','Vue.js Self-taught','Sololearn Certified']},
+  {year:'2022',focus:'IoT Dive',tagline:'All-in on IoT \u2014 first real project, first competition win, a new home.',
+   summary:'Pivoted fully toward <strong>IoT</strong>. Left SRE and GDSC to focus on IoT UB. Shipped first real IoT monitoring project as <mark>website division lead</mark> and won first competition.',
+   categories:[
+    {label:'Education',items:[{text:'Universitas Brawijaya \u2014 S1 Electrical Engineering',sub:'Circuit theory, microcontrollers, signal systems'}]},
+    {label:'Organisation',items:[{text:'<span class="hl">Internet of Things UB (IoT UB)</span> \u2014 Staff R&D',sub:'July 2022 \u2013 March 2024. Built IoT interfaces, led web division.'}]},
+    {label:'Projects',items:[{text:'Project Cangat \u2014 <span class="hl">Hydroponic Monitoring System</span>',sub:'cangar-europa-server.web.app \xb7 PIC Website Division \xb7 Vue.js + Firebase \xb7 IoT-integrated hydroponic monitoring in Cangar, Malang.'}]},
+    {label:'Awards',items:[{text:'\ud83c\udfc6 <span class="hl">1st Place</span> \u2014 Scientific Proposal PKM Dekan Cup',sub:'Faculty of Engineering, Universitas Brawijaya \xb7 January 2022'}]},
+    {label:'Skills',items:[{text:'IoT full pipeline: sensor \u2192 connectivity \u2192 web UI'},{text:'Vue.js + Firebase real-time dashboards'}]},
+   ],badges:['IoT UB Org','Project Cangat (Kadiv Website)','\ud83c\udfc6 Juara 1 Dekan Cup FT UB']},
+  {year:'2023',focus:'Impact',tagline:'The busiest year \u2014 patent, PKM funding, BRIN internship, lab assistant, national champion.',
+   summary:'A turning-point year. <strong>Multiple simultaneous commitments</strong>: PKM Dikti government funding, lab assistant, interning at <mark>BRIN-ORPA Bogor</mark>, national essay win, first patent. Also explored AI with <strong>YOLOv8 object detection</strong>.',
+   categories:[
+    {label:'Work & Lab',items:[{text:'<span class="hl">Lab Assistant</span> \u2014 IoT & Smart Computing Laboratory UB',sub:'April 2023 \u2013 February 2024. Developed practicum modules. Taught Basic Microcontroller & Arduino IDE.'},{text:'<span class="hl">Internship</span> \u2014 BRIN ORPA Bogor',sub:'Dec 2023 \u2013 Feb 2024. Built vibration monitoring & control prototype for rockets (external ADC/DAC via SPI, Arduino Mega 2560).'}]},
+    {label:'Organisation',items:[{text:'IoT UB \u2014 Staff R&D + Coordinator Open Recruitment Training 2023',sub:'Also developed IoT smart electric socket with mobile app integration.'}]},
+    {label:'Projects',items:[{text:'IoT UB Organisation Website \u2014 <span class="hl">iot.ub.ac.id</span>',sub:'Coordinator \xb7 Vue.js + Tailwind CSS + Firebase'},{text:'PKM Community Service \u2014 <span class="hl">Waste Processing at Tumpang Lestari TPS</span>',sub:'Financial + social media + external relations manager \xb7 Pyrolysis + RDF incineration + electrical monitoring.'}]},
+    {label:'Patent',items:[{text:'\ud83d\udcc4 Patent: <span class="hl">PIKO</span> \u2014 Waste Processing System',sub:'Pyrolysis + condensation + RDF incineration + monitoring. e-hakcipta.dgip.go.id \xb7 October 2023'}]},
+    {label:'Awards',items:[{text:'\ud83c\udfc6 <span class="hl">1st Place</span> \u2014 LMI National Essay Competition',sub:'Lembaga Manajemen Infaq Nasional \xb7 Environment theme \xb7 November 2023'},{text:'Finalist & Incubation \u2014 TUJUBELASAN Startup',sub:'CFO role \xb7 reached final + business incubation stages.'},{text:'PKM Dikti 2023 \u2014 <span class="hl">Proposal Funding</span>',sub:'Ministry of Education, Culture, Research & Technology RI'}]},
+   ],badges:['\ud83d\udcc4 Patent: PIKO','\ud83c\udfc6 Juara 1 LMI Essay (National)','PKM Dikti Funded','BRIN-ORPA Intern','Lab Assistant','Startup Incubation']},
+  {year:'2024',focus:'Leadership',tagline:'Lab Coordinator, PT INKA project, national awards \u2014 and a major pivot to WPT.',
+   summary:'Stepped into <strong>real leadership</strong>. Lab Coordinator (6 assistants), Research Assistant at CDP UB, commissioned module for <mark>PT INKA</mark>. Won two national competitions. Deliberate <strong>career pivot toward Wireless Power Transfer (WPT)</strong>.',
+   categories:[
+    {label:'Work & Lab',items:[{text:'<span class="hl">Lab Coordinator</span> \u2014 IoT & Smart Computing Laboratory UB',sub:'March 2024 \u2013 April 2025. Led 6 assistants. 3 practicum cycles (incl. external POLTEKAD). Module revision (Basic IoT, Sensor Calibration, UI, LoRa), recruitment, external partnerships.'},{text:'<span class="hl">Research Assistant</span> \u2014 CDP Laboratory, Universitas Brawijaya',sub:'July 2024 \u2013 April 2025. Led WaterGuard fish pond project, community service IoT teaching (>150 SMA students), early WPT exploration.'}]},
+    {label:'Organisation',items:[{text:'IoT UB \u2014 <span class="hl">Manager of Media & Publication</span>',sub:'March 2024 \u2013 March 2025. Revitalized Broditech business entity. Digital marketing, social media strategy, maintained iot.ub.ac.id.'}]},
+    {label:'Projects',items:[{text:'<span class="hl">PT INKA</span> \u2014 Ethernet Modbus TCP/IP Display Module',sub:'Jun\u2013Jul 2024. Arduino Nano Every + LED Matrix via Ethernet + Modbus for PLC. Train compartment standards.'},{text:'<span class="hl">WaterGuard</span> \u2014 Fish Pond IoT Monitoring',sub:'Solar-powered floating buoy. Turbidity, Temp, TDS sensors. Real-time dashboard. Pesantren, Jember.'},{text:'IoT Lab Website \u2014 <span class="hl">iot.ub.ac.id/#/laboratory</span>',sub:'Vue.js + Tailwind CSS + Firebase. Coordinator role.'}]},
+    {label:'Patent',items:[{text:'\ud83d\udcc4 Patent: <span class="hl">Hydrozen</span> \u2014 Smart IoT Aquarium System',sub:'Automatic water temperature controller. e-hakcipta.dgip.go.id \xb7 June 2024'}]},
+    {label:'Awards',items:[{text:'\ud83c\udfc6 <span class="hl">2nd Place</span> \u2014 TSIC 2024 National Innovation Competition',sub:'Universitas Negeri Surabaya \xb7 OHS subtheme \xb7 July 2024'},{text:'\ud83c\udfc6 <span class="hl">3rd Place</span> \u2014 SIGMA Business Plan Competition',sub:'Telkom University \xb7 AI-based smart farming \xb7 November 2024'},{text:'PMW + Brawijaya Start-up Action 2024 Funding',sub:'Two separate funding rounds \xb7 Smart aquarium + WPT startup'}]},
+    {label:'Career Pivot',items:[{text:'Began deep focus on <span class="hl">Wireless Power Transfer (WPT)</span>',sub:'Identified WPT as high-opportunity field after consulting thesis advisor. Started fundamentals in magnetics, resonance, analog power electronics.'}]},
+   ],badges:['Lab Coordinator','Research Asst. CDP UB','PT INKA Project','WaterGuard','\ud83d\udcc4 Patent: Hydrozen','\ud83c\udfc6 TSIC 2024 Juara 2','\ud83c\udfc6 Sigma Juara 3','2\xd7 Funded']},
+  {year:'2025',focus:'WPT & Grad',tagline:'Thesis, graduation, publication \u2014 and launching Charless, a WPT startup.',
+   summary:'Final year \u2014 fully focused on <strong>WPT research</strong>. Founded <mark>Charless</mark> (2\xd7 hibah), built MVP wireless charging table. <strong>Graduated B.Eng</strong> and published thesis results in a peer-reviewed student journal.',
+   categories:[
+    {label:'Education & Graduation',items:[{text:'\ud83c\udf93 <span class="hl">Graduated</span> \u2014 B.Eng Electrical Engineering, Universitas Brawijaya',sub:'Majoring in Electronics \xb7 2025'},{text:'Thesis: <span class="hl">140 kHz Magnetic Resonant Coupling WPT System for IoT Devices</span>',sub:'From-scratch analog circuit design, custom coil winding, PCB layout, resonance tuning, oscilloscope + FLIR thermal validation.'}]},
+    {label:'Publication',items:[{text:'\ud83d\udcf0 <span class="hl">Published</span> \u2014 TEUB Student Journal',sub:'"Design and Development of a 140 kHz Magnetic Resonant Coupling WPT System for IoT Devices" \xb7 elektro.studentjournal.ub.ac.id \xb7 July 2025'}]},
+    {label:'Startup',items:[{text:'Founded <span class="hl">Charless</span> \u2014 WPT commercial wireless charging startup',sub:'8-person team \xb7 2\xd7 hibah funding \xb7 MVP: wireless charging table (phone charges when placed on surface, no pad required).'}]},
+    {label:'Certifications',items:[{text:'<span class="hl">IELTS 6.5</span> \u2014 IDP \xb7 September 2025'},{text:'<span class="hl">TOEFL ITP 570</span> \u2014 Brawijaya Language Center \xb7 July 2025'},{text:'Microsoft Office IT Test \u2014 UB Microsoft Partner \xb7 July 2025'}]},
+   ],badges:['\ud83c\udf93 B.Eng Graduated','\ud83d\udcf0 TEUB Journal Published','Charless (2\xd7 Hibah)','IELTS 6.5','TOEFL 570']},
+  {year:'2026',focus:"What\u2019s Next",tagline:"Graduate school prep, AI edge computing \u2014 building toward the next chapter.",
+   summary:'Preparing for <strong>graduate school</strong> to pursue deeper WPT research at higher power levels. Independently conducting <mark>AI edge computing research</mark> on Jetson Orin Nano and building a trading bot. No wasted days.',
+   categories:[
+    {label:'Graduate School Prep',items:[{text:'Preparing applications for graduate school',sub:'Focus: WPT \u2014 higher power applications, EM design, power electronics'},{text:'<span class="hl">English proficiency</span> improvement',sub:'IELTS ongoing training for international admission'}]},
+    {label:'Independent Research',items:[{text:'AI Edge Computing \u2014 <span class="hl">Jetson Orin Nano</span>',sub:'Real-time object detection YOLOv11 + external camera. Python + Google libraries. Fully on edge hardware.'},{text:'<span class="hl">AI-Integrated Trading Bot</span>',sub:'Continuously improving accuracy. Next: AI signal integration.'}]},
+   ],badges:['Jetson Orin Nano','YOLOv11 Edge AI','AI Trading Bot','Grad School Prep','WPT High-Power Research']},
+];
+
+let tlCurrent=0,tlAutoPlay=true,tlAutoTimer=null;
+const TL_DUR=4200;
+
+function tlRender(idx){
+  const d=tlData[idx];
+  document.getElementById('tlYear').textContent=d.year;
+  document.getElementById('tlFocus').textContent=d.focus;
+  document.getElementById('tlTagline').textContent=d.tagline;
+  document.getElementById('tlSummary').innerHTML=d.summary;
+  const bc=document.getElementById('tlBadges');
+  bc.innerHTML=d.badges.map(b=>`<span class="tl-badge-sm ${/[\ud83c\udfc6\ud83d\udcc4\ud83c\udf93\ud83d\udcf0]/.test(b)?'win':''}">${b}</span>`).join('');
+  document.getElementById('tlCounter').textContent=String(idx+1).padStart(2,'0')+' / '+String(tlData.length).padStart(2,'0');
+  document.querySelectorAll('.tl-node').forEach((n,i)=>n.classList.toggle('active',i===idx));
+  document.getElementById('tlPrev').disabled=idx===0;
+  document.getElementById('tlNext').disabled=idx===tlData.length-1;
+  // progress bar width
+  const nodes=document.querySelectorAll('.tl-node');
+  if(nodes.length&&idx>0){
+    const wrap=document.querySelector('.tl-strip');
+    const wRect=wrap.getBoundingClientRect();
+    const n0=nodes[0].getBoundingClientRect();
+    const ni=nodes[idx].getBoundingClientRect();
+    const pct=((ni.left+ni.width/2)-(n0.left+n0.width/2))/wRect.width*100;
+    document.getElementById('tlProgressBar').style.width=Math.min(Math.max(pct,0),100)+'%';
+  } else {
+    document.getElementById('tlProgressBar').style.width='0%';
+  }
+}
+
+function tlStartFill(){
+  const fill=document.getElementById('tlFill');
+  fill.style.transition='none';fill.style.width='0';
+  void fill.offsetWidth;
+  fill.style.transition=`width ${TL_DUR}ms linear`;
+  fill.style.width='100%';
+  clearTimeout(tlAutoTimer);
+  tlAutoTimer=setTimeout(()=>{
+    if(!tlAutoPlay)return;
+    tlCurrent=(tlCurrent+1)%tlData.length;
+    tlRender(tlCurrent);
+    tlStartFill();
+  },TL_DUR);
+}
+
+function tlStopAuto(){
+  tlAutoPlay=false;
+  clearTimeout(tlAutoTimer);
+  const fill=document.getElementById('tlFill');
+  fill.style.transition='none';fill.style.width='0';
+}
+
+function tlUserSelect(idx){
+  if(idx<0||idx>=tlData.length)return;
+  tlStopAuto();
+  tlCurrent=idx;
+  tlRender(idx);
+}
+
+function tlOpenModal(){
+  const d=tlData[tlCurrent];
+  let h=`<div class="tl-mhdr"><div class="tl-mhdr-top"><div class="tl-m-year">${d.year}</div><span class="tl-m-focus">${d.focus}</span></div><div class="tl-m-title">${d.tagline}</div><div class="tl-m-summary">${d.summary}</div></div><div class="tl-mbody">`;
+  d.categories.forEach(cat=>{
+    h+=`<div><div class="tl-mcat-label">${cat.label}</div><div class="tl-mitems">`;
+    cat.items.forEach(item=>{h+=`<div class="tl-mitem"><div class="tl-mitem-dot"></div><div class="tl-mitem-text">${item.text}${item.sub?`<small>${item.sub}</small>`:''}</div></div>`;});
+    h+=`</div></div>`;
+  });
+  h+=`<div><div class="tl-mcat-label">Highlights</div><div class="tl-mbadges">${d.badges.map(b=>`<span class="tl-badge-sm ${/[\ud83c\udfc6\ud83d\udcc4\ud83c\udf93\ud83d\udcf0]/.test(b)?'win':''}">${b}</span>`).join('')}</div></div></div>`;
+  document.getElementById('tlModalContent').innerHTML=h;
+  openModal('tlModal');
+}
+function closeTlModal(){closeModal('tlModal');}
+
+// PROJECT DATA
+const projData={
+  rafinance:{imgs:[{src:'img/p19.jpg",alt:'Dashboard'},{src:'img/p20.jpg",alt:'Cash Flow'}],title:'Rafinance',sub:'Personal Finance Web App \xb7 Vue.js + Firebase \xb7 Vercel',desc:'A personal finance web application to <strong>track income, expenses, and financial goals</strong> with clarity. Features a real-time dashboard with <mark>spending vs. time analytics</mark>, cash flow charts (daily/weekly/monthly), category-based analysis, and financial health indicators. Built with Vue.js 3 and Tailwind CSS, backed by Firebase Realtime Database for instant sync.',tags:['Vue.js 3','Tailwind CSS','Firebase','Vercel','Real-time DB','UI/UX'],link:{label:'Live Demo \u2197',url:'http://rafinance-peach.vercel.app/'}},
+  iotlab:{imgs:[{src:'img/p21.jpg",alt:'Lab Profile'},{src:'img/p22.jpg",alt:'Practicum'}],title:'IoT Lab Website',sub:'Laboratory Profile \xb7 iot.ub.ac.id/#/laboratory \xb7 Coordinator',desc:'Official website for the <strong>IoT & Smart Computing Laboratory at Universitas Brawijaya</strong>. As coordinator, designed and developed the full frontend covering lab\'s profile, research areas, organizational structure, and <mark>practicum resources</mark>. Built with Vue.js 3, Tailwind CSS, and Google Firebase hosted on UB\'s internal server.',tags:['Vue.js 3','Tailwind CSS','Firebase','Internal Hosting UB','Web Coordinator'],link:{label:'Visit Site \u2197',url:'https://iot.ub.ac.id/#/laboratory'}},
+  icgc:{imgs:[{src:'img/p23.jpg",alt:'ICGC Platform'}],title:'ICGC Registration Platform',sub:'Indonesian Collegiate Golf Competition \xb7 icgc-registration.web.app',desc:'A full registration platform for the <strong>Indonesian Collegiate Golf Competition</strong> \u2014 a national collegiate tournament. Features multi-step participant registration, identity document management, team grouping, and admin verification flow. The UI follows a <mark>dark-gold brand identity</mark> matching the prestige of the competition. Data stored in Supabase (PostgreSQL), hosted on Firebase.',tags:['Vue.js 3','Tailwind CSS','Supabase','PostgreSQL','Firebase Hosting','UI/UX'],link:{label:'Live Site \u2197',url:'https://icgc-registration.web.app/#/'}},
+  waterguard:{imgs:[{src:'img/p24.jpg",alt:'Monitoring App'},{src:'img/p25.jpg",alt:'Pond Deployment'},{src:'img/p26.jpg",alt:'Hardware Device'},{src:'img/p27.jpg",alt:'Community Presentation'}],title:'WaterGuard \u2014 Smart Fish Pond Monitoring',sub:'IoT Hardware + Software \xb7 CDP Lab UB \xd7 FPIK \xb7 Jember, 2024',desc:'<strong>Solar-powered floating IoT buoy</strong> for real-time fish pond water quality monitoring. Deployed at a pesantren in Jember as community service. Monitors <mark>turbidity, water temperature, and TDS</mark>, transmitting wirelessly to a custom mobile dashboard. Led a <strong>6-person team</strong> across hardware, software, programming, and mechanics divisions.',tags:['Arduino','MQTT','Turbidity Sensor','TDS Sensor','Temperature','Solar Power','Mobile UI','Team Lead (6)']},
+  inka:{imgs:[{src:'img/p28.jpg",alt:'LED Matrix'},{src:'img/p29.jpg",alt:'Module Internals'},{src:'img/p30.jpg",alt:'Modbus Test'},{src:'img/p31.jpg",alt:'Development'}],title:'PT INKA \u2014 Ethernet Modbus TCP/IP Display',sub:'Industrial IoT \xb7 Commissioned \xb7 PT Industri Kereta Api \xb7 2024',desc:'A <strong>commissioned hardware module for PT INKA</strong> (Indonesia\'s state-owned railway manufacturer). Reads temperature and humidity directly from an industrial <mark>PLC via Ethernet + Modbus TCP/IP</mark>, then displays on an LED matrix running text inside train passenger compartments. <strong>IP address and Device ID are fully configurable</strong> for flexible deployment.',tags:['Arduino Nano Every','Modbus TCP/IP','Ethernet','LED Matrix','PLC Integration','Configurable IP/ID']},
+  wpt:{imgs:[{src:'img/p32.jpg",alt:'Prototype Testing'},{src:'img/p33.jpg",alt:'Oscilloscope 140.2kHz'},{src:'img/p34.jpg",alt:'Custom PCB & Coil'},{src:'img/p35.jpg",alt:'FLIR Thermal Validation'}],title:'WPT System for IoT Devices \u2014 Thesis',sub:'Published \xb7 TEUB Journal 2025 \xb7 140 kHz Magnetic Resonant Coupling',desc:'Undergraduate thesis: design and development of a <strong>Wireless Power Transfer system for low-power IoT devices</strong>, built entirely from scratch. Designed custom analog circuits (<mark>H-bridge inverter + resonant tank</mark>), hand-wound copper coils, custom PCB layout. Tuned to <strong>140.2 kHz resonant frequency</strong>, validated with oscilloscope and FLIR E30 thermal camera. Published in TEUB journal \u2014 technical foundation of the <mark>Charless WPT startup</mark>.',tags:['WPT','Magnetic Resonant Coupling','140 kHz','Analog Circuit Design','H-Bridge','Custom Coil','PCB Design','FLIR Thermal','Published Journal'],link:{label:'Read Publication \u2197',url:'https://elektro.studentjournal.ub.ac.id/index.php/teub/article/view/2264'}},
+};
+
+let pmCurrent=0,pmImgs=[],pmKey='';
+
+function openProjModal(key){
+  pmKey=key;pmCurrent=0;pmImgs=projData[key].imgs;
+  renderProjModal();
+  openModal('projModal');
+}
+
+function renderProjModal(){
+  const d=projData[pmKey],box=document.getElementById('pmBox');
+  const multi=d.imgs.length>1;
+  const thumbs=multi?`<div class="pm-thumbs" id="pmThumbs">${d.imgs.map((img,i)=>`<div class="pm-thumb${i===0?' active':''}" onclick="pmGoTo(${i})"><img src="${img.src}" alt="${img.alt}"/></div>`).join('')}</div>`:'<div class="pm-thumbs hide"></div>';
+  const tags=d.tags.map(t=>`<span class="tag tag-accent">${t}</span>`).join('');
+  const link=d.link?`<a href="${d.link.url}" target="_blank" rel="noopener" class="pm-link">${d.link.label}</a>`:'';
+  box.innerHTML=`<button class="mclose" onclick="closeProjModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+<div class="pm-gallery">
+  <img class="pm-main-img" id="pmMainImg" src="${d.imgs[0].src}" alt="${d.imgs[0].alt}"/>
+  <div class="pm-nav">
+    <button class="pm-nav-btn" id="pmNavL" onclick="pmGoTo(pmCurrent-1)"${!multi?' disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="pm-nav-btn" id="pmNavR" onclick="pmGoTo(pmCurrent+1)"${!multi?' disabled':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  ${multi?`<div class="pm-counter" id="pmCounter">1 / ${d.imgs.length}</div>`:''}
+  <button class="pm-expand-btn" onclick="openLightbox()" title="Fullscreen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+</div>
+${thumbs}
+<div class="pm-body"><div class="pm-title">${d.title}</div><div class="pm-sub">${d.sub}</div><div class="pm-desc">${d.desc}</div><div class="pm-tags">${tags}</div>${link}</div>`;
+  // swipe on main img
+  let tx=0;
+  const mi=box.querySelector('.pm-main-img');
+  mi.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  mi.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>40)pmGoTo(dx>0?pmCurrent+1:pmCurrent-1);});
+}
+
+function pmGoTo(idx){
+  const d=projData[pmKey];
+  if(idx<0||idx>=d.imgs.length)return;
+  pmCurrent=idx;
+  const mi=document.getElementById('pmMainImg');
+  mi.style.opacity='0';
+  setTimeout(()=>{mi.src=d.imgs[idx].src;mi.alt=d.imgs[idx].alt;mi.style.opacity='1';},150);
+  document.querySelectorAll('.pm-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  const ctr=document.getElementById('pmCounter');
+  if(ctr)ctr.textContent=`${idx+1} / ${d.imgs.length}`;
+  const l=document.getElementById('pmNavL'),r=document.getElementById('pmNavR');
+  if(l)l.disabled=idx===0;
+  if(r)r.disabled=idx===d.imgs.length-1;
+}
+function closeProjModal(){closeModal('projModal');}
+
+// LIGHTBOX
+function openLightbox(){
+  const d=projData[pmKey];
+  document.getElementById('lbImg').src=d.imgs[pmCurrent].src;
+  updateLbNav();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(dir){
+  const d=projData[pmKey],next=pmCurrent+dir;
+  if(next<0||next>=d.imgs.length)return;
+  pmCurrent=next;
+  document.getElementById('lbImg').src=d.imgs[pmCurrent].src;
+  pmGoTo(pmCurrent);
+  updateLbNav();
+}
+function updateLbNav(){
+  const d=projData[pmKey];
+  document.getElementById('lbPrev').disabled=pmCurrent===0;
+  document.getElementById('lbNext').disabled=pmCurrent===d.imgs.length-1;
+  document.getElementById('lbCounter').textContent=`${pmCurrent+1} / ${d.imgs.length}`;
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeTlModal();closeProjModal();closeLightbox();}
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key==='ArrowLeft')lbNav(-1);
+    if(e.key==='ArrowRight')lbNav(1);
+  } else if(document.getElementById(
